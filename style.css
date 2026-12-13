@@ -7,12 +7,12 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid currentColor;outline-offset:5px}
 ::selection{background:var(--ink);color:var(--paper)}
 
-/* Startseite: das Foto fuellt den Bildschirm, das Zeichen steht auf dem Horizont */
+/* Startseite: das Foto fuellt den Bildschirm, das Zeichen steht ueber dem Text */
 .home{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#b9794a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.scene{--r:1.4993;--h:.338;--w:max(100vw,100svh*var(--r));position:absolute;width:var(--w);aspect-ratio:var(--r);left:calc((100vw - var(--w))*var(--x,.5));top:min(0px,calc((100svh - var(--w)/var(--r))*.35))}
+.home{--r:1.4993;--w:max(100vw,100svh*var(--r));--top:min(0px,calc((100svh - var(--w)/var(--r))*.35))}
+.scene{position:absolute;width:var(--w);aspect-ratio:var(--r);left:calc((100vw - var(--w))*var(--x,.5));top:var(--top)}
 .scene img{display:block;width:100%;height:100%}
-.sign{position:absolute;left:55%;bottom:calc((1 - var(--h))*100%);width:19%;color:var(--ink)}
-.sign svg{display:block;width:100%;height:auto;fill:currentColor}
+.sign{position:relative;width:clamp(5.5rem,9vw,9rem);height:auto;margin:0 0 clamp(1.25rem,2.2vw,2rem) clamp(1.25rem,4vw,4rem);fill:#fff}
 .shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,rgb(58 30 14/.88),rgb(58 30 14/.7) 38%,rgb(58 30 14/0))}
 .text{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;padding:0 clamp(1.25rem,4vw,4rem) clamp(1.25rem,3vw,2.25rem)}
 h1{font-weight:400;font-size:clamp(2.75rem,6.4vw,6rem);line-height:1;letter-spacing:-.025em}
@@ -23,15 +23,16 @@ h1{font-weight:400;font-size:clamp(2.75rem,6.4vw,6rem);line-height:1;letter-spac
 .foot nav{display:flex;gap:1.5rem}
 
 @media (max-aspect-ratio:1/1){
-  .scene{--r:.667;--h:.3365;--x:.35}
-  .sign{left:37%;width:38%}
+  .home{--r:.667;--x:.35}
+  /* Zeichen rechts neben dem Fahrer, knapp unter dem Horizont */
+  .sign{position:absolute;margin:0;right:1.25rem;top:calc(var(--top) + var(--w)/var(--r)*.375);width:clamp(4rem,12.5svh,9rem)}
   .shade{height:56%}
   .text{flex-direction:column;align-items:flex-start}
 }
 
 /* Impressum und Datenschutz */
 .legal{max-width:42rem;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) 1.25rem 4rem}
-.legal .home-link{display:inline-block;width:84px;margin-bottom:3rem}
+.legal .home-link{display:inline-block;width:64px;margin-bottom:3rem}
 .legal .home-link img{display:block;width:100%;height:auto}
 .legal h1{font-size:clamp(2.25rem,6vw,3.25rem)}
 .legal h2{margin:2.25rem 0 .4rem;font-weight:500;font-size:1.25rem}
@@ -39,5 +40,5 @@ h1{font-weight:400;font-size:clamp(2.75rem,6.4vw,6rem);line-height:1;letter-spac
 .legal h1+p{margin-top:1rem}
 .legal footer{margin-top:3.5rem;color:var(--soft)}
 
-/* Handy quer: Zeichen kleiner, damit oben Luft bleibt */
-@media (max-height:480px) and (min-aspect-ratio:1/1){.sign{width:14.5%}.text{padding-bottom:1rem}.foot{padding:.6rem 0}}
+/* Handy quer: Zeichen kleiner */
+@media (max-height:480px) and (min-aspect-ratio:1/1){.sign{width:4rem;margin-bottom:.9rem}.text{padding-bottom:1rem}.foot{padding:.6rem 0}}
