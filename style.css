@@ -1,0 +1,43 @@
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1d1714;--paper:#f5f1ea;--soft:#5d5148}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.55 Jost,"Century Gothic",sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* Startseite: das Foto fuellt den Bildschirm, das Zeichen steht auf dem Horizont */
+.home{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#b9794a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.scene{--r:1.4993;--h:.338;--w:max(100vw,100svh*var(--r));position:absolute;width:var(--w);aspect-ratio:var(--r);left:calc((100vw - var(--w))*var(--x,.5));top:min(0px,calc((100svh - var(--w)/var(--r))*.35))}
+.scene img{display:block;width:100%;height:100%}
+.sign{position:absolute;left:55%;bottom:calc((1 - var(--h))*100%);width:19%;color:var(--ink)}
+.sign svg{display:block;width:100%;height:auto;fill:currentColor}
+.shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,rgb(58 30 14/.88),rgb(58 30 14/.7) 38%,rgb(58 30 14/0))}
+.text{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;padding:0 clamp(1.25rem,4vw,4rem) clamp(1.25rem,3vw,2.25rem)}
+h1{font-weight:400;font-size:clamp(2.75rem,6.4vw,6rem);line-height:1;letter-spacing:-.025em}
+.lead{margin-top:.9rem;max-width:34ch;font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.4;text-wrap:pretty}
+.insta{display:inline-block;padding:.8em 1.5em;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:500;transition:background-color .15s}
+@media (hover:hover) and (pointer:fine){.insta:hover{background:#fff}}
+.foot{position:relative;display:flex;justify-content:space-between;gap:.5rem 2rem;flex-wrap:wrap;margin:0 clamp(1.25rem,4vw,4rem);padding:1rem 0 max(1.25rem,env(safe-area-inset-bottom));border-top:1px solid rgb(255 255 255/.35);font-size:1rem}
+.foot nav{display:flex;gap:1.5rem}
+
+@media (max-aspect-ratio:1/1){
+  .scene{--r:.667;--h:.3365;--x:.35}
+  .sign{left:37%;width:38%}
+  .shade{height:56%}
+  .text{flex-direction:column;align-items:flex-start}
+}
+
+/* Impressum und Datenschutz */
+.legal{max-width:42rem;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) 1.25rem 4rem}
+.legal .home-link{display:inline-block;width:84px;margin-bottom:3rem}
+.legal .home-link img{display:block;width:100%;height:auto}
+.legal h1{font-size:clamp(2.25rem,6vw,3.25rem)}
+.legal h2{margin:2.25rem 0 .4rem;font-weight:500;font-size:1.25rem}
+.legal p{overflow-wrap:anywhere}
+.legal h1+p{margin-top:1rem}
+.legal footer{margin-top:3.5rem;color:var(--soft)}
+
+/* Handy quer: Zeichen kleiner, damit oben Luft bleibt */
+@media (max-height:480px) and (min-aspect-ratio:1/1){.sign{width:14.5%}.text{padding-bottom:1rem}.foot{padding:.6rem 0}}
